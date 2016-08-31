@@ -33,23 +33,18 @@ rechazo es lo más natural que cabe esperar.
 
 Por esa razón es necesario actuar en diferentes vías:
 
--   •comunicar claramente las razones que nos llevan a querer usar
-    software libre en el puesto de trabajo, 
+* comunicar claramente las razones que nos llevan a querer usar software libre en el puesto de trabajo, 
 
--   •minimizar el efecto del cambio en usuarios y personal técnico 
+* minimizar el efecto del cambio en usuarios y personal técnico 
 
-Para este segundo objetivo, aparece GECOS. GCOS quiere ser un entorno de
+Para este segundo objetivo, aparece GECOS. GECOS quiere ser un entorno de
 escritorio libre basado en Linux que se pueda usar sin conocer Linux y
 que se pueda administrar sin ser un experto en Linux ni en ninguna
 herramienta concreta. Como puntos de referencia para crear GECOS se
 tomaron:
 
--   •Windows XP, como escritorio con el que la gran mayoría de usuarios
-    llevaba años familiarizado, y 
-
--   •Active Directory, como conjunto de herramientas con el que modelar
-    la organización y aplicar políticas para gestionar el funcionamiento
-    de los puestos de trabajo. 
+* Windows XP, como escritorio con el que la gran mayoría de usuarios llevaba años familiarizado, y 
+* Active Directory, como conjunto de herramientas con el que modelar la organización y aplicar políticas para gestionar el funcionamiento de los puestos de trabajo. 
 
 GECOS, como se verá más adelante, podría haber sido un proyecto más
 ambicioso y que prestase mayor funcionalidad pero, siendo un producto
@@ -58,30 +53,26 @@ de autenticación, impresión y almacenamiento compartido, se optó por
 limitarse a lo necesario para la gestión del puesto y adaptarse a todo
 lo demás.
 
-2 ¿Qué es GECOS? {.P76}
-================
+h2. 2 ¿Qué es GECOS?
 
 GECOS es un ecosistema de puesto de trabajo corporativo. Suena bien.
 Vayamos por partes.
 
 GECOS se compone de los siguientes elementos:
 
--   •una distribución para el puesto de trabajo  
+* una distribución para el puesto de trabajo  
 
--   •un centro de control para modelar la organización y aplicar
-    políticas de funcionamiento a los puestos y usuarios 
+* un centro de control para modelar la organización y aplicar políticas de funcionamiento a los puestos y usuarios 
 
--   •un agente para que el puesto de trabajo obedezca al centro de
-    control y reporte a éste su estado 
+* un agente para que el puesto de trabajo obedezca al centro de control y reporte a éste su estado 
 
--   •un repositorio de software para proveer de una fuente única y
-    controlada las aplicaciones que se requieran en el puesto de
-    trabajo 
+* un repositorio de software para proveer de una fuente única y controlada las aplicaciones que se requieran en el puesto de trabajo 
 
-3 Algunos conceptos básicos {.P76}
-===========================
+h2. 3 Algunos conceptos básicos
 
-Centro de Control: Es una aplicación accesible mediante navegador web,
+h3. Centro de Control:
+
+ Es una aplicación accesible mediante navegador web,
 donde el administrador de GECOS modela su organización (o la parte de
 ella que le corresponda), aplica políticas de funcionamiento y controla
 el estado de los puestos de trabajo.
