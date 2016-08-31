@@ -519,6 +519,7 @@ h4. Algunas políticas:
 Vamos a darle un repaso a alguna de las políticas más sencillas y útiles que puedes usar en tus pruebas. 
 
 h5. Política de paquetes. 
+
 Es, quizá, la más básica de todas. Sirve para instalar y desinstalar software. Admite dos listas, la de paquetes a instalar y la de paquetes a desinstalar. A partir de la versión 2.1.11 del Centro de Control (al pie de las páginas del Centro de Control pone la versión) existen políticas aditivas y, en tal caso, las listas de paquetes se van sumando a lo largo del camino, desde la raíz hasta el puesto donde aplican; para versiones previas, la política es dominante, solo se  aplicará la lista que esté más próxima al puesto en cuestión.  
 
 Esta política instala paquetes de software y se ocupa de comprobar que estén instalados, reinstalándolos si fuese   necesario. Si quitas un paquete de la lista de paquetes a instalar, el paquete va a seguir instalado, solo que GECOS no se va a ocupar de comprobar si está o si no. Para quitar un paquete hay que ponerlo explícitamente en la lista de paquetes a desinstalar. 
@@ -530,195 +531,71 @@ Si necesitas una versión concreta de un paquete (lo primero es asegurarse que e
 *Importante:* estamos usando software libre; entre otras cosas magníficas, no cuesta dinero instalarlo. Con esto quiero decir que algunas prácticas de control del número de instalaciones que son esenciales usando software privativo (de pago, en otras palabras) no son necesarias aquí. Así podemos reducir el número de perfiles de software y la complejidad asociada a su gestión; no solo nos podemos ahorrar dinero en licencias, sino tiempo al gestionar algo más simple. Salvo razones en contra, puedes poner en la OU más alta (no en la raíz) una política que instale todo
 el software de uso general y también el de uso más específico, siempre que no estorbe (puede ser que recargue y haga menos usable el menú, o que suponga una distracción para los usuarios, etc). 
 
-    -   ◦Política de administradores locales. Esta política permite
-        indicar el usuario o usuarios que tienen privilegios de
-        administración en un puesto. Como hemos dicho antes, conviene
-        aplicar las políticas a OU o grupos; si vas a ser administrador
-        de todos los puestos de una OU, ponla ahí, pero si vas a
-        administrar puestos dispersos por el árbol, pon la política en
-        un grupo y mete los puestos en él. Con esta política puedes
-        llegar a los puestos, logarte con tus credenciales (de AD o
-        LDAP, lo que uses en tu organización y hayas configurado al
-        vincular) y actuar como administrador del puesto.  
+h5. Política de administradores locales. 
 
-        Te recuerdo, no seas administrador del puesto donde trabajas
-        habitualmente porque no se te aplicarán las políticas. Si has
-        puesto la política de administradores en una OU y tu puesto está
-        bajo esa OU, deberás poner una política directamente en tu
-        propio puesto, para que te elimine como administrador y para que
-        ponga como administrador a otro usuario (puede ser un compañero
-        o un usuario local). 
+Esta política permite indicar el usuario o usuarios que tienen privilegios de administración en un puesto. Como hemos dicho antes, conviene aplicar las políticas a OU o grupos; si vas a ser administrador de todos los puestos de una OU, ponla ahí, pero si vas a administrar puestos dispersos por el árbol, pon la política en un grupo y mete los puestos en él. Con esta política puedes llegar a los puestos, logarte con tus credenciales (de AD o LDAP, lo que uses en tu organización y hayas configurado al vincular) y actuar como administrador del puesto.  
 
-        Un administrador local es como un extintor de incendios, hay que
-        tenerlo, pero mientras menos se use mejor. El propósito de GECOS
-        y de este documento es que se haga todo lo posible desde el
-        Centro de Control, mediante políticas y dejando registro de lo
-        que se hace. Un puesto de trabajo, con toda su colección de
-        aplicaciones y configuraciones es algo bastante complejo, que no
-        se puede abarcar de golpe, sino que se va dominando poco a poco;
-        para eso continuamos desarrollando GECOS y, mientras alcanzamos
-        la perfección, poniendo administradores locales. 
+Te recuerdo, no seas administrador del puesto donde trabajas habitualmente porque no se te aplicarán las políticas. Si has puesto la política de administradores en una OU y tu puesto está bajo esa OU, deberás poner una política directamente en tu propio puesto, para que te elimine como administrador y para que ponga como administrador a otro usuario (puede ser un compañero o un usuario local). 
 
-    -   ◦Política de usuarios. Esta política permite crear, borrar y
-        modificar usuarios locales del puesto. Si tenemos un directorio
-        disponible, preferiremos emplear usuarios del directorio; lo
-        mismo que, casi seguro, venimos haciendo con los puestos
-        Windows. Un uso interesante es borrar el usuario de instalación
-        – el que pusimos al instalar el puesto desde el pendrive –
-        porque ese usuario, probablemente, será el mismo en todos los
-        puesto y le habremos puesto la misma contraseña; un agujero de
-        seguridad si no lo borramos.  Basta poner el nombre del usuario
-        y seleccionar la acción “delete” en la pantalla de la política. 
+Un administrador local es como un extintor de incendios, hay que tenerlo, pero mientras menos se use mejor. El propósito de GECOS y de este documento es que se haga todo lo posible desde el Centro de Control, mediante políticas y dejando registro de lo que se hace. Un puesto de trabajo, con toda su colección de aplicaciones y configuraciones es algo bastante complejo, que no se puede abarcar de golpe, sino que se va dominando poco a poco; para eso continuamos desarrollando GECOS y, mientras alcanzamos la perfección, poniendo administradores locales. 
 
-    -   ◦Accesos directos en el escritorio. Este es un tema cuasi
-        religioso, donde cada cual tiene su opinión o sus gustos. Hay
-        quien prefiere un escritorio vacío o casi vacío y hay quien lo
-        llena de accesos directos, carpetas y documentos. Para los casos
-        en que se quiera disponer de lanzadores de aplicaciones en el
-        escritorio, esta política permite poner los que sean precisos
-        solo con indicar el nombre de la aplicación. Para ello, la
-        aplicación deberá, obviamente, estar instalada y disponer de un
-        lanzador (fichero .desktop) en /usr/share/applications; la
-        mayoría de las aplicaciones de escritorio lo incluyen. Si la
-        aplicación es un script propio vuestro, o queréis que el
-        lanzador incluya parámetros determinados, entonces usaréis la
-        política de ficheros locales. 
+h5. Política de usuarios.
 
-        ¡Cuidado! El explorador de ficheros de GECOS, al igual que el de
-        Windows, intenta hacer las cosas más sencillas al usuario llano,
-        y cuando muestra ficheros .desktop lo hace mostrando el icono
-        asociado a la aplicación y el contenido del campo “Name”
-        (incluso en diferentes idiomas, si el .desktop está
-        internacionalizado); el texto mostrado, por regla general NO es
-        el nombre del fichero .desktop, y lo que hace falta poner en la
-        política es el nombre del fichero. Para andar sobre seguro nada
-        mejor que abrir un terminal (\<Crtl\>\<Alt\>\<t\> desde el
-        escritorio) y escribir ls /usr/share/applications/ y aparecerá
-        la lista de nombres “sin traducir”. 
+Esta política permite crear, borrar y modificar usuarios locales del puesto. Si tenemos un directorio disponible, preferiremos emplear usuarios del directorio; lo mismo que, casi seguro, venimos haciendo con los puestos Windows. Un uso interesante es borrar el usuario de instalación – el que pusimos al instalar el puesto desde el pendrive – porque ese usuario, probablemente, será el mismo en todos los puestos y le habremos puesto la misma contraseña; un agujero de
+seguridad si no lo borramos.  Basta poner el nombre del usuario y seleccionar la acción “delete” en la pantalla de la política. 
 
-    -   ◦Ficheros locales. Es la navaja del ejército suizo de las
-        políticas; poniendo el fichero adecuado en el lugar adecuado con
-        los permisos pertinentes se puede hacer casi cualquier cosa.
-        Pero como la propia navaja del ejército, solo debe usarse cuando
-        no hay disponible una herramienta específica o mejor para lo que
-        pretendemos. Consecuentemente, salvo que sea un caso claro,
-        conviene repasar todas las otras políticas disponibles antes de
-        usar esta. 
+h5. Accesos directos en el escritorio.
 
-        Hay políticas, como la de fondo de pantalla, que requieren
-        disponer localmente de un fichero; en esos casos hay que usar la
-        política de ficheros locales para copiar desde una ubicación en
-        red (ftp o http en la versión 2.1.1 del Centro de Control) al
-        filesystem local del puesto. 
+Este es un tema cuasi religioso, donde cada cual tiene su opinión o sus gustos. Hay quien prefiere un escritorio vacío o casi vacío y hay quien lo llena de accesos directos, carpetas y documentos. Para los casos en que se quiera disponer de lanzadores de aplicaciones en el escritorio, esta política permite poner los que sean precisos solo con indicar el nombre de la aplicación. Para ello, la aplicación deberá, obviamente, estar instalada y disponer de un   lanzador (fichero .desktop) en /usr/share/applications; la mayoría de las aplicaciones de escritorio lo incluyen. Si la aplicación es un script propio vuestro, o queréis que el lanzador incluya parámetros determinados, entonces usaréis la política de ficheros locales. 
 
-        Si tienes un script que quieres que se ejecute al arrancar el
-        puesto, usa la política de ficheros locales para que el script
-        esté en el puesto con los permisos apropiados, pero usa la
-        política de “lanzador de scripts” para ejecutarlo o dejar de
-        ejecutarlo. 
+¡Cuidado! El explorador de ficheros de GECOS, al igual que el de Windows, intenta hacer las cosas más sencillas al usuario llano, y cuando muestra ficheros .desktop lo hace mostrando el icono asociado a la aplicación y el contenido del campo “Name” (incluso en diferentes idiomas, si el .desktop está internacionalizado); el texto mostrado, por regla general *NO* es el nombre del fichero .desktop, y lo que hace falta poner en la política es el nombre del fichero. Para andar sobre seguro nada mejor que abrir un terminal (\<Crtl\>\<Alt\>\<t\> desde el escritorio) y escribir *ls /usr/share/applications/* y aparecerá la lista de nombres “sin traducir”. 
 
-    -   ◦Acceso directo en el escritorio. Es una de las políticas más
-        simples que hay: copia desde /usr/share/applications/ a
-        /home/\<usuario\>/Escritorio los ficheros .desktop que se le
-        indiquen y, si se ponen los nombres de aplicación en la lista de
-        eliminar, simplemente borra los .desktop correspondientes. Véase
-        la advertencia anterior sobre las discrepancias entre nombre de
-        fichero y descripción de los .desktop. 
+h5. Ficheros locales.
 
-        Puedes usar esta política, junto con la de copia de ficheros,
-        para ponerle al usuario accesos directos que llamen a Firefox
-        con la URL de una aplicación web y el icono correspondiente y
-        disponer de atajos a aplicaciones corporativas. 
+Es la navaja del ejército suizo de las políticas; poniendo el fichero adecuado en el lugar adecuado con los permisos pertinentes se puede hacer casi cualquier cosa. Pero como la propia navaja del ejército, solo debe usarse cuando no hay disponible una herramienta específica o mejor para lo que pretendemos. Consecuentemente, salvo que sea un caso claro, conviene repasar todas las otras políticas disponibles antes de usar esta. 
 
-        El propio usuario puede poner en el escritorio o en la barra
-        inferior las aplicaciones que desee pulsando el botón derecho
-        sobre la aplicación correspondiente en el menú. El escritorio de
-        GECOS viene de serie bastante despejado, solo con los iconos de
-        equipo, carpeta personal y papelera, para que cada cual
-        personalice en la medida en que estime oportuno. 
+Hay políticas, como la de fondo de pantalla, que requieren disponer localmente de un fichero; en esos casos hay que usar la política de ficheros locales para copiar desde una ubicación en red (ftp o http en la versión 2.1.1 del Centro de Control) al filesystem local del puesto. 
 
-    -   ◦Almacenamientos disponibles. Esta política añade al explorador
-        de ficheros del usuario accesos directos a unidades de
-        almacenamiento en red. Como hemos visto antes, los pasos son
-        definir las unidades (asociando un nombre a una URL y dándole un
-        lugar/visibilidad en el árbol) y, después, asignarlas mediante
-        esta política a Ous, grupos o usuarios. 
+Si tienes un script que quieres que se ejecute al arrancar el puesto, usa la política de ficheros locales para que el script esté en el puesto con los permisos apropiados, pero usa la política de “lanzador de scripts” para ejecutarlo o dejar de ejecutarlo. 
 
-        La política solo mapea las unidades, no las monta. Para
-        montarlas, el usuario deberá aportar sus credenciales o, si el
-        almacenamiento está integrado en el dominio Windows en que el
-        usuario se autentica, será Kerberos quien provea los tiques para
-        ello. 
+h5. Acceso directo en el escritorio. 
 
-    -   ◦Actualizaciones automáticas de repositorios. Esta política
-        permite que los puestos dispongan de la última versión del
-        software instalado: 
+Es una de las políticas más simples que hay: copia desde /usr/share/applications/ a /home/\<usuario\>/Escritorio los ficheros .desktop que se le indiquen y, si se ponen los nombres de aplicación en la lista de eliminar, simplemente borra los .desktop correspondientes. Véase la advertencia anterior sobre las discrepancias entre nombre de fichero y atributo "Name" de los .desktop. 
 
-        -   ▪si está en los repositorios configurados (no usamos
-            directamente los repositorios de Ubuntu, hacemos pruebas
-            previas a dar paso a las actualizaciones) 
+Puedes usar esta política, junto con la de copia de ficheros, para ponerle al usuario accesos directos que llamen a Firefox con la URL de una aplicación web y el icono correspondiente y disponer de atajos a aplicaciones corporativas. 
 
-        -   ▪si no hemos bloqueado la versión del paquete (o de alguno
-            del que dependa) 
+El propio usuario puede poner en el escritorio o en la barra inferior las aplicaciones que desee pulsando el botón derecho sobre la aplicación correspondiente en el menú. El escritorio de GECOS viene de serie bastante despejado, solo con los iconos de equipo, carpeta personal y papelera, para que cada cual personalice en la medida en que estime oportuno. 
 
-        En general, querremos que nuestros puestos estén a la última por
-        razones de seguridad y de funcionalidad, por lo que será común
-        que activemos esta política. Las opciones son bastante amplias: 
+h5. Almacenamientos disponibles.
 
-        -   ▪actualizar al inicio (arranque del equipo), será lo más
-            común en equipos de sobremesa en los que no haya una
-            urgencia de uso nada más arrancar (en los equipos más
-            antiguos, o con bajo ancho de banda, una actualización
-            masiva puede ralentizar perceptiblemente el equipo durante
-            algunos minutos) 
+Esta política añade al explorador de ficheros del usuario accesos directos a unidades de almacenamiento en red. Como hemos visto antes, los pasos son definir las unidades (asociando un nombre a una URL y dándole un lugar/visibilidad en el árbol) y, después, asignarlas mediante esta política a OUs, grupos o usuarios. 
 
-        -   ▪actualizar al apagado (desde que se seleccione “Apagar”
-            hasta que acabe la actualización), puede ser de utilidad en
-            casos donde no haya prisa en el apagado o donde se pueda
-            confiar en dejar el equipo encendido (actualizando) en
-            ausencia del usuario 
-
-        -   ▪en fechas periódicas, es de particular utilidad en el caso
-            de equipos portátiles, que no suelen disponer de red al
-            arrancar (se suele configurar la red cuando el usuario abre
-            sesión de escritorio), se suelen apagar poco y cuando se
-            apagan suele ser para desconectarlos. En estos casos se
-            suele buscar una o varias horas/días de la semana en que
-            hacer las actualizaciones 
-
-        -   ▪fecha específica, permite hacer actualizaciones puntuales
-            (no periódicas) de los equipos, útil cuando la política no
-            es instalar en cuanto la actualización este disponible, sino
-            a demanda del administrador para gestionar recursos de red o
-            disponibilidad de la plena capacidad de equipos antiguos 
-
-    -   ◦Administración de energía. Bajo esta denominación se recogen
-        tres funciones distintas, que pueden aplicarse a los puestos de
-        forma independiente. 
-
-        -   ▪Control de la frecuencia de la CPU. Permite asignar a
-            equipos portátiles (o con CPU que provea esta funcionalidad)
-            perfiles de funcionamiento consumo/velocidad. 
-
-        -   ▪Suspensión automática de USB. Es una funcionalidad que
-            permite poner en modo de ahorro de energía dispositivos USB
-            cuando no están en funcionamiento. En algunas versiones del
-            kernel, esta funcionalidad no detecta adecuadamente el tipo
-            de dispositivo y pone “a dormir” los dispositivos que no
-            debe; esto se detectó porque algunos equipos perdían las
-            primeras pulsaciones de teclado o eventos de ratón después
-            de una pausa en su uso (mientras “se despertaban”). Si se
-            detectan este tipo de problemas, deberá aplicarse esta
-            política poniendo este valor a “disable”. 
-
-        -   ▪Hora y minuto de apagado.  Especialmente útil para equipos
-            que no tienen un usuario responsable, como el caso de
-            quioscos o aulas. Permite apagar el equipo llegada dicha
-            hora. No es un apagado delicado que se asegure de guardar
-            documentos abiertos, es un simple shutdown con aviso previo,
-            por lo que no se debe aplicar en equipos críticos o donde
-            puedan realizarse trabajos fuera del horario habitual. 
-
-    -   ◦ 
-
+La política solo mapea las unidades, no las monta. Para montarlas, el usuario deberá aportar sus credenciales o, si el
+almacenamiento está integrado en el dominio Windows en que el usuario se autentica, será Kerberos quien provea los tiques para ello.
  
+h5. Actualizaciones automáticas de repositorios. 
+
+Esta política permite que los puestos dispongan de la última versión del software instalado: 
+* si está en los repositorios configurados (no usamos directamente los repositorios de Ubuntu, hacemos pruebas  previas a dar paso a las actualizaciones) 
+* si no hemos bloqueado la versión del paquete (o de alguno del que dependa) 
+
+En general, querremos que nuestros puestos estén a la última por razones de seguridad y de funcionalidad, por lo que será común que activemos esta política. Las opciones son bastante amplias: 
+* actualizar al inicio (arranque del equipo), será lo más común en equipos de sobremesa en los que no haya una    urgencia de uso nada más arrancar (en los equipos más antiguos, o con bajo ancho de banda, una actualización       masiva puede ralentizar perceptiblemente el equipo durante algunos minutos) 
+* actualizar al apagado (desde que se seleccione “Apagar” en el menú del escritorio hasta que acabe la actualización), puede ser de utilidad en casos donde no haya prisa en el apagado o donde se pueda confiar en dejar el equipo encendido (actualizando) en ausencia del usuario 
+* en fechas periódicas, es de particular utilidad en el caso de equipos portátiles, que no suelen disponer de red al
+arrancar (se suele configurar la red cuando el usuario abre sesión de escritorio), se suelen apagar poco y cuando se apagan suele ser para desconectarlos. En estos casos se suele buscar una o varias horas/días de la semana en que   hacer las actualizaciones 
+* fecha específica, permite hacer actualizaciones puntuales (no periódicas) de los equipos, útil cuando la política no
+es instalar en cuanto la actualización este disponible, sino a demanda del administrador para gestionar recursos de red o disponibilidad de la plena capacidad de equipos antiguos 
+
+h5. Administración de energía.
+
+Bajo esta denominación se recogen tres funciones distintas, que pueden aplicarse a los puestos de forma independiente. 
+
+* Control de la frecuencia de la CPU. Permite asignar a equipos portátiles (o con CPU que provea esta funcionalidad)
+perfiles de funcionamiento consumo/velocidad. 
+* Suspensión automática de USB. Es una funcionalidad que permite poner en modo de ahorro de energía dispositivos USB
+cuando no están en funcionamiento. En algunas versiones del kernel, esta funcionalidad no detecta adecuadamente el tipo de dispositivo y pone “a dormir” los dispositivos que no debe; esto se detectó porque algunos equipos perdían las
+primeras pulsaciones de teclado o eventos de ratón después de una pausa en su uso (mientras “se despertaban”). Si se  detectan este tipo de problemas, deberá aplicarse esta política poniendo este valor a “disable”. 
+* Hora y minuto de apagado. Especialmente útil para equipos que no tienen un usuario responsable, como el caso de
+quioscos o aulas. Permite apagar el equipo llegada dicha hora. No es un apagado delicado que se asegure de guardar
+documentos abiertos, es un simple shutdown con avisos previos, por lo que no se debe aplicar en equipos críticos o donde puedan realizarse trabajos fuera del horario habitual. 
