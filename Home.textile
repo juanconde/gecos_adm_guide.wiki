@@ -82,6 +82,7 @@ GECOS se compone de los siguientes elementos:
 ***
 
 * un agente para que el puesto de trabajo obedezca al centro de control y reporte a éste su estado 
+
 ***
 
 !https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQJ_3fn2rWJ1wlhzlCKe7IsogqeM3o4QqUZxI_5dJBgQXSCx90-!
