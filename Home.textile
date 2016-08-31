@@ -1,1 +1,1 @@
-"Guía del Administrador de GECOS":[[Guía del Administrador de GECOS]]
+"Guía del Administrador de GECOS (Spanish)":[[Guía del Administrador de GECOS]]
