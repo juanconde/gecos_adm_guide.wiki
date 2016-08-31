@@ -1,5 +1,6 @@
 h1. Guía del Administrador de GECOS
 
+!https://raw.githubusercontent.com/wiki/gecos-team/gecos-doc/images/Imagen/Logo-gecos-v2b.png(Logo GECOS)!
  
 
  
