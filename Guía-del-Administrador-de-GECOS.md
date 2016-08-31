@@ -1,0 +1,1 @@
+Guía del Administrador de GECOS
