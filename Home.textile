@@ -65,7 +65,7 @@ GECOS se compone de los siguientes elementos:
 !https://github.com/gecos-team/gecos-doc/wiki/images/Imagen/Escritorio-GECOS-v2.png!
 
 * un centro de control para modelar la organización y aplicar políticas de funcionamiento a los puestos y usuarios 
-
+!https://github.com/gecos-team/gecos-doc/wiki/images/Imagen/GECOS-CC-puesto1.png!
 * un agente para que el puesto de trabajo obedezca al centro de control y reporte a éste su estado 
 
 * un repositorio de software para proveer de una fuente única y controlada las aplicaciones que se requieran en el puesto de trabajo 
