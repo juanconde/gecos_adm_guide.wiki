@@ -1,7 +1,11 @@
 h1. Guía del Administrador de GECOS
 
+***
+
 !https://raw.githubusercontent.com/wiki/gecos-team/gecos-doc/images/Imagen/Logo-gecos-v2b.png(Logo GECOS)!
  
+
+***
 
  
 
@@ -63,20 +67,28 @@ GECOS se compone de los siguientes elementos:
 
 * una distribución para el puesto de trabajo  
 ***
+
 !https://github.com/gecos-team/gecos-doc/wiki/images/Imagen/Escritorio-GECOS-v2.png!
 ***
+
 * un centro de control para modelar la organización y aplicar políticas de funcionamiento a los puestos y usuarios 
 ***
+
 !https://github.com/gecos-team/gecos-doc/wiki/images/Imagen/GECOS-CC-puesto1.png!
 ***
+
 * un agente para que el puesto de trabajo obedezca al centro de control y reporte a éste su estado 
 ***
+
 !https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQJ_3fn2rWJ1wlhzlCKe7IsogqeM3o4QqUZxI_5dJBgQXSCx90-!
 ***
+
 * un repositorio de software para proveer de una fuente única y controlada las aplicaciones que se requieran en el puesto de trabajo 
 ***
+
 !http://cubbe.es/wp-content/uploads/2014/05/cajas-apiladas-trasteros-zaragoza-cubbe.jpg!
 ***
+
 
 h2. 3 Algunos conceptos básicos
 
