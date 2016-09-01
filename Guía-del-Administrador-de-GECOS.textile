@@ -58,7 +58,7 @@ de autenticación, impresión y almacenamiento compartido, se optó por
 limitarse a lo necesario para la gestión del puesto y adaptarse a todo
 lo demás.
 
-h2. 2 ¿Qué es GECOS?
+h2. 2 [[¿Qué es GECOS?]]
 
 GECOS es un ecosistema de puesto de trabajo corporativo. Suena bien.
 Vayamos por partes.
@@ -96,7 +96,7 @@ GECOS se compone de los siguientes elementos:
 ***
 
 
-h2. 3 Algunos conceptos básicos
+h2. 3 [[Algunos conceptos básicos]]
 
 h3. Centro de Control:
 
@@ -322,7 +322,7 @@ imprescindible para que, mediante la aplicación de una política, el
 puesto o usuario pueda hacer uso del objeto (impresora, almacenamiento o
 repositorio).
 
-h2. 4 Primeros pasos con el centro de control
+h2. 4 [[Primeros pasos con el centro de control]]
 
 Cuando se empieza a evaluar o implantar GECOS, merece la pena detenerse
 a planificar el modelado que se va a hacer de la organización; hay pocos
