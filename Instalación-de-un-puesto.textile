@@ -1,0 +1,77 @@
+Para instalar un puesto necesitas un pendrive con la última imagen ISO
+de GECOS grabada en él (no se trata de copiar el fichero, sino de
+generar un pendrive “arrancable” con esta imagen. Es importante que sea
+la última porque esto nos ahorrará actualizaciones, lo que significa
+ancho de banda y tiempo consumido.
+
+Una vez dispones del pendrive arrancable, enciende o reinicia el equipo
+con el pendrive conectado; deberás entrar en la BIOS para indicarle que
+arranque desde el pendrive. En algunos equipos esto significa comprobar
+que lo detecta como disco duro y decirle que sea el pendrive el primer
+disco duro y, después, arrancar desde disco duro. A partir de aquí, la
+instalación es bastante intuitiva y se parece mucho a la de otras
+distribuciones (de hecho es casi idéntica a la de Ubuntu). Solo quiero
+hacer una recomendación: particionar manualmente.
+
+Un buen esquema de particionado es el siguiente:
+* Partición raíz / de 20GB ext4 
+* Partición de reserva (no se monta) de 20 GB ext4 
+* Partición de swap, mínimo 2GB, máximo el tamaño de la RAM instalada 
+* Partición de usuario /home de tipo ext4 y de tamaño 
+** si no se quiere que el usuario guarde ficheros localmente, 1GB 
+** en caso contrario, el resto del disco 
+
+De esta manera, se dispone de una partición extra que se podrá utilizar
+para actualizar de versión si no fuese posible una actualización
+incremental, sin tener que machacar la versión previa (punto de retorno
+si algo sale mal) y sin afectar a los datos de usuario, que están en
+partición aparte.
+
+Durante la instalación pedirá un nombre y contraseña de usuario; estos
+datos se emplearán en la fase siguiente de vinculación del puesto. Este
+usuario tiene derechos de administración sobre el puesto y no debe
+comunicarse al usuario. Es buena práctica borrar este usuario antes de
+entregar el puesto a su usuario final.
+
+Se solicita también un nombre del puesto. Es el nombre con el que el
+puesto se identifica localmente a sí mismo. Pueden existir en una
+implantación GECOS 3 nombres distintos para un puesto de trabajo, pero
+conviene que sean todos iguales; estos nombres son:
+
+* nombre local: se especifica en la instalación y se almacena localmente en el puesto. Es el que aparece en el prompt al abrir un terminal, y puede consultarse con el comando “hostname” 
+* nombre DNS: el puesto puede estar registrado en DNS (o no estarlo), frecuentemente el servidor DHCP da de alta el puesto en DNS al asignarle o entregarle dirección IP 
+* nombre GECOS: se le da al puesto durante la vinculación y es el nombre con el que aparece en el árbol de GECOS. No se puede cambiar.
+Si se comete un error al escribirlo, se puede retroceder en el asistente y corregirlo; si se ha finalizado la vinculación, es necesario desvincular el puesto y volverlo a vincular con el nombre correcto. El nombre GECOS es único dentro de un dominio; no puede haber dos puestos con el mismo nombre, aunque residan en diferente OU dentro de un mismo dominio. 
+
+Finalizada la instalación, se extrae el pendrive y se deja que el equipo se reinicie para arrancar GECOS por primera vez.
+
+Se hace login con el usuario de instalación (que es administrador del puesto) y aparecerá el escritorio. En el menú, seleccionar Adeministración-\>GECOS Config Assistant. Pedirá la contraseña del usuario porque se van a hacer labores de administración y requieren privilegios.
+
+Lo primero que hay que hacer es cerciorarse de que el Asistente está en su versión más reciente; para esto hay un botón abajo a la izquierda, al lado del número de versión incluida en la imagen ISO. Pulsar este botón y dejar que se actualice, si procede el asistente. Si hay versión más nueva, será necesario cerrar el asistente y volverlo a abrir.
+
+Actualizar la imagen ISO es una labor costosa, por lo que no se va a generar nueva imagen por cada nueva versión del asistente; consecuentemente, puede ser que la imagen ISO no contenga la última versión del asistente. Es muy importante esta actualización porque una versión antigua puede ser incapaz de comunicarse adecuadamente con la versión del Centro de Control disponible o producir una vinculación incompleta o defectuosa.
+
+Se abrirá una primera pantalla que permite configurar la red, si no estuviera aún configurada (esto solo es necesario para casos donde no haya DHCP y la IP tenga que configurarse manualmente, o donde haya que configurar un proxy para llegar al Centro de Control y/o al repositorio).
+
+A continuación hay que indicar al asistente la URL del Centro de Control al que se va a vincular; esto se hace dando una URL que acaba en /auth/config/, con lo que el asistente no solo sabe con que Centro de Control hablar, sino que descarga de éste un fichero de parámetros con los valores prestablecidos (por el administrador) para la vinculación
+del puesto. En este proceso, el asistente pide unas credenciales del Centro de Control; serán las de un administrador o un instalador del mismo.
+
+Seguidamente pedirá un servidor NTP; lo más normal será aceptar el establecido. Es muy importante que el Centro de Control y el puesto compartan servidor NTP y que las correspondientes zonas horarias sean correctas. En caso contrario, el servidor rechazará la comunicación del puesto.
+
+La siguiente pantalla pide el nombre del puesto, de lo que hemos hablado más arriba, y la siguiente confirma que queremos vincular el puesto con el centro de control. Esta última presenta la URL del Centro de Control, el nombre y contraseña del administrador instalador y una casilla de check que pone “vincular a una estación preexistente”(lo vemos más adelante). Al aceptar esta pantalla aparece una ventana superpuesta que nos pregunta donde queremos vincular el puesto. La forma más sencilla de seguir es pulsando “Buscar” para que nos presente en un desplegable todas las OU disponibles para vincular el puesto (las OU para las que ese administrador/instalador tiene permisos); seleccionamos la que corresponda y aceptamos.
+
+La pantalla que aparece nos permite seleccionar el modo de autenticación:
+* ninguno, significa solo usuarios locales del puestos, autenticados localmente (lo usual en una distribución Linux que instalemos para uso particular). No es lo habitual en GECOS, solo se usa cuando el puesto no tiene acceso a una fuente de autenticación (LDAP o AD), va a ser un “quiosco” (login automático) y pocos casos más. 
+* LDAP, significa autenticación contra un directorio LDAP, ya sea corporativo o local. En este caso puede haber sido necesario configurar un BaseDN (a partir del cual hacer la búsqueda del usuario) y/o un usuario y contraseña de búsqueda (en el caso de no permitir las búsquedas anónimas). 
+* AD, en este caso, el usuario se logará en el dominio Microsoft de la misma manera en que lo haría desde un puesto Windows y no solo validará sus credenciales, sino que adquirirá tiques Kerberos para acceder a otros recursos gestionados bajo ese Directorio Activo (carpetas compartidas, impresoras autenticadas, etc). La vinculación a directorio activo requiere las credenciales de un usuario de AD con permisos para vincular máquinas al dominio Microsoft (¡ojo! Es un usuario de AD, no un administrador del Centro de Control GECOS).
+
+Las dos últimas pantallas permiten actuar localmente sobre el puesto, creando usuarios locales e instalando manualmente paquetes de software. Como se ha indicado anteriormente, esto solo tiene sentido en
+situaciones puntuales poco frecuentes. 
+
+Acabamos la sesión picando en el botón “Aplicar”, aparecerán 2 ventanas informativas que indican el progreso de la vinculación al Centro de Control y al directorio correspondiente; esta información puede resultar de utilidad diagnóstica en caso de producirse algún problema en la vinculación. Dependiendo de las políticas que se apliquen al puesto y de los recursos de éste, este último paso puede tomar varios minutos.
+Próximas versiones del asistente  (2.x) omitirán la aplicación de políticas en este paso y finalizarán mucho más rápido.
+
+Queda pendiente hablar de la opción “vincular a una estación preexistente”; esto es útil para el caso en que un equipo haya estado vinculado a un Centro de Control y haya sido necesario reinstalarlo desde cero (fallo del disco duro, p.ej.) y, ahora se quiera restablecer la conexión a la definición de puesto que sigue existiendo en el Centro
+de Control. Hay que seleccionar manualmente cual es el puesto que corresponde vincular, ya que en un puesto reinstalado no queda traza de su anterior identidad en GECOS.
+
+Acabada la vinculación, el puesto debe aparecer en el lugar indicado del árbol. Si había ya políticas asignadas a las OU a las que pertenece el puesto, éstas deben haberse ejecutado y, en la ventana de tareas deben aparecer los registros de ejecución correspondientes.
