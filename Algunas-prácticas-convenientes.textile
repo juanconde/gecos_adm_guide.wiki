@@ -1,0 +1,53 @@
+h4. No pongas nada en la raíz del dominio. 
+
+Si empezamos poniendo objetos y políticas en la raíz del dominio, no vamos a tener ningún “espacio por encima” en caso de que queramos poner políticas de mayor generalidad o queramos crear otras estructuras. Lo mejor es crear una o más OU bajo la raíz del dominio y construir a partir de ahí. Más adelante verás que hay excepciones a esta regla, casos de objetos que difícilmente nos van a estorbar si los ponemos en la raíz.
+
+h4. Crea una OU “PRUEBAS”. 
+
+Antes de ponerse a construir una estructura y poblarla de puestos y usuarios es conveniente hacer pruebas con unos
+pocos puestos y usuarios y aplicar todas las políticas que preveamos usar y comprobar que GECOS se comporta como pretendemos, o que entendemos como se comporta GECOS. Luego los puestos de pruebas se pueden reciclar ubicándolos en otra parte del árbol.
+
+h4. Modela buscando la utilidad, no la fidelidad. 
+
+El modelado de la organización que se hace en GECOS debe atender a la mejor y más sencilla aplicación de políticas, no necesita ser reflejo exacto de la estructura jerárquica, ni de la distribución geográfica, aunque cualquier aproximación a un modelo conocido ayuda a evitar errores. Si las políticas que vamos a aplicar obedecen más a ubicaciones físicas que a divisiones organizativas, puede que nuestro árbol deba  contener provincias, localidades y edificios. Si las políticas se ajustan bastante a la estructura jerárquica, puede ser que convenga definir OU
+como direcciones, subdirecciones, servicios y departamentos. A veces conviene distorsionar un poco la estructura formal, p.ej.: aplanar y poner servicios y direcciones al mismo nivel, o crear unidades organizativas que no existen en el papel (Servicios\_generales\_A y Servicios\_generales\_B).
+
+h4. No conviene modelar lo que no hace falta. 
+
+Si un servicio contiene 3 departamentos, pero todos usan los mismos recursos, no vamos a ganar nada con crear las OU correspondientes a tales departamentos.
+
+Otro caso de modelado por conveniencia puede ser duplicar un recurso físico mapeándolo como dos objetos diferentes en el árbol. Supongamos que dos departamentos, muy separados en el árbol jerárquico, pero próximos físicamente, usan una misma impresora multifunción; una opción es situar la impresora en un punto común del árbol para poder asignarla
+a ambos departamentos. Esto puede llevar a que se acumulen objetos en la parte superior del árbol y se reduzca la claridad. Otra opción es crear un grupo con todos los puestos que deban usar esa impresora, lo que puede ser tedioso si son muchos y es otro elemento más a mantener. Y la última opción es definir la impresora en “su sitio”, en el servicio que más la usa, y definir otra copia (con la misma definición pero con otro nombre, IMP-3006-BIS, p.ej.) de la impresora en el otro departamento usuario. Las dos copias no tienen vinculación alguna, por lo que este recurso debe usarse con prudencia.
+
+h4. Deja los usuarios en su sitio.
+
+Cuando un usuario accede por primera vez a un puesto GECOS, el objeto usuario correspondiente se crea de manera
+automática en el mismo contenedor en que se encuentra el puesto accedido. En AD es práctica común disponer a los usuarios en un contenedor distinto de las máquinas; en GECOS, salvo casos especiales que puedan darse, esto no reporta beneficio alguno. Dejando puestos y usuarios en la misma OU, pueden ponerse juntas – en dicha OU – todas las
+políticas – de puesto y de usuario – que les deban afectar, ganado en claridad y facilidad de administración.
+
+h4. Usa grupos lo mínimo posible.
+
+Los grupos son una herramienta útil para modelar las relaciones que no pueden plasmarse en la estructura jerárquica del árbol. Tienen la ventaja y el inconveniente de estar al margen del árbol, por lo que su visualización (qué miembros contienen o a qué grupos pertenece un usuario o puesto) es más engorrosa y menos gráfica. Esto puede llevar a un modelo confuso y difícil de administrar si el uso de grupos resulta muy común; la pertenencia de un puesto o
+usuarios a varios grupos puede llegar a producir una aplicación de políticas (conforme a reglas estrictas, eso si) difícil de entender.
+
+h4. Procura hacer pruebas realistas. 
+
+Antes de embarcarte en una implantación de un cierto calado, conviene hacer pruebas para ver la mejor manera de encajar GECOS en tu entorno, para asegurarte de que las políticas hacen efectivamente lo que has entendido o, por el contrario, como usar las políticas para que los puestos se comporten como quieres. Para que las pruebas resulten útiles, se incluyen algunas indicaciones fruto de la experiencia:
+
+* puedes instalarle GECOS a personas de perfil técnico, pero no serán buena medida de las cargas de administración que puedes esperar con usuarios no técnicos 
+* si puedes reclutar para las pruebas personas que hagan un uso sencillo y no crítico del ordenador, tanto mejor 
+* no hagas a tus usuarios de pruebas administradores de su máquina, no sabrás qué han hecho, pervertirás la función  de GECOS y, además las políticas de usuario no se aplican a los administradores del puesto 
+* intenta hacerlo todo mediante el centro de control, evita las actuaciones manuales sobre el puesto 
+* intenta usar políticas, mejor que crear scripts ad-hoc; hay muchas políticas para muchos usos 
+
+* si llegas a un callejón sin salida, o no encuentras una política para hacer lo que quieres, pregunta el el grupo de Red Porfesional o pon una incidencia o consulta en NAOS 
+
+h4. Valora tus pruebas con perspectiva.
+
+GECOS no es una herramienta milagrosa que configura los puestos por arte de magia. GECOS es una herramienta muy versátil para poner tus directrices en un árbol y llenarlo de puestos de trabajo que automáticamente las apliquen. Por
+eso, usar GECOS para administrar 3 o 4 puestos es algo poco gratificante, a veces es más engorroso que hacerlo a mano. El valor de GECOS se percibe cuando los puestos son docenas, o cuando tienes que añadir puestos al cabo de 4 meses y se te ha olvidado por completo qué y cómo le configuraste a la última remesa.
+
+h4. No instales arranque dual. 
+
+Si quieres que el usuario haga uso de GECOS, no instales arranque dual porque con gran probabilidad (por no decir
+seguro) seguirá arrancando el entorno que ya conoce y no se acabará de producir la migración nunca, además de que todo tu trabajo de administración de GECOS será inútil.
