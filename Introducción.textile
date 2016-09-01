@@ -44,3 +44,5 @@ destinado a integrarse en redes preexistentes, donde ya había servicios
 de autenticación, impresión y almacenamiento compartido, se optó por
 limitarse a lo necesario para la gestión del puesto y adaptarse a todo
 lo demás.
+
+"Volver al índice":[[Guía del Administrador de GECOS]]
