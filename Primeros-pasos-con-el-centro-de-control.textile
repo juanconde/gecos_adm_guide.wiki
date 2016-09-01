@@ -33,4 +33,6 @@ h3. 4.2 [[Instalación de un puesto]]
 
 h3. 4.3 [[Haciendo pruebas]]
 
+***
 
+[[Guía del Administrador de GECOS]]
