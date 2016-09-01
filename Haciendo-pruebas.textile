@@ -134,3 +134,7 @@ primeras pulsaciones de teclado o eventos de ratón después de una pausa en su 
 * Hora y minuto de apagado. Especialmente útil para equipos que no tienen un usuario responsable, como el caso de
 quioscos o aulas. Permite apagar el equipo llegada dicha hora. No es un apagado delicado que se asegure de guardar
 documentos abiertos, es un simple shutdown con avisos previos, por lo que no se debe aplicar en equipos críticos o donde puedan realizarse trabajos fuera del horario habitual. 
+
+***
+
+[[Guía del Administrador de GECOS]]
