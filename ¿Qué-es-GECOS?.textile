@@ -32,3 +32,4 @@ GECOS se compone de los siguientes elementos:
 
 
 ***
+[[Guía del Administrador de GECOS]]
