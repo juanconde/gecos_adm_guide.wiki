@@ -9,7 +9,7 @@ h1. Guía del Administrador de GECOS
 
  
 
-h2. 1 Introducción
+h2. 1 [[Introducción]]
 
 Durante muchos años las personas que me rodean en el entorno laboral,
 mis colaboradores habituales u ocasionales, familiares, amigos y yo
