@@ -51,3 +51,7 @@ h4. No instales arranque dual.
 
 Si quieres que el usuario haga uso de GECOS, no instales arranque dual porque con gran probabilidad (por no decir
 seguro) seguirá arrancando el entorno que ya conoce y no se acabará de producir la migración nunca, además de que todo tu trabajo de administración de GECOS será inútil.
+
+***
+
+[[Guía del Administrador de GECOS]]
