@@ -1,0 +1,136 @@
+Ya que tienes creada la OU de PRUEBAS, lo siguiente es instalar y
+vincular algunos puestos GECOS. En un apartado anterior se sugiere que
+hagas pruebas realistas, aquí añadimos algunas indicaciones más para
+tratar de minimizar tropiezos en el trance y empezar a verle las
+virtudes a GECOS.
+
+h4. Repositorio(s) adicional(es):
+
+Para poder publicar GECOS y su repositorio como software libre, tenemos que eliminar del repositorio los paquetes que no son libremente redistribuibles (Adobe Reader, plugin de Flash, Java, cliente de Citrix, etc); sin embargo, son elementos de software necesarios para muchos perfiles de usuario. En la Junta de Andalucía disponemos de un repositorio privado (sin problema de redistribución) que contiene un buen número de paquetes de este tipo. Como es difícil que tal repositorio te estorbe, defínelo en la raíz de tu dominio - para que sea visible para todos los puestos - y asígnalo a la OU PRUEBAS con la política de “Repositorios disponibles” (recordemos la diferencia entre
+visibilidad y uso efectivo). 
+
+h4. Donde poner las políticas:
+
+Cuando solo tienes un puesto y un usuario en todo tu árbol, puede parecer lo más lógico poner las políticas de puesto en el puesto y las políticas de usuario en el usuario. No lo hagas. Vale, es un entorno de pruebas donde puedes   hacer lo que quieras, inconveniencias incluidas, pero es una mala práctica y si la evitas desde el principio, tanto mejor.
+* Si una política es una regla general, ponla en el lugar más general donde aplique esa regla; es decir en una OU lo más alta que proceda (pero que no sea la raíz del dominio). 
+* Si una política aplica una excepción o un caso particular a un solo usuario o puesto (o muy pocos) ponla en el propio puesto o usuario.
+* Si la política aplica a  puestos o usuarios dispersos por el árbol, crea un grupo, pon las políticas en el grupo y asígnale el grupo a los puestos y/o usuarios que proceda.  Recuerda que los grupos pueden contener tanto usuarios como puestos; no tienes que crear grupos separados para unos y otros. Por ejemplo, los equipos portátiles requieren políticas específicas que atiendan a su movilidad y a su conexión inalámbrica; algunas políticas son de puesto y otras de usuario. Una solución práctica es crear un grupo PORTATILES, ponerle al grupo todas las políticas requeridas e incluir en el grupo todos los equipos portátiles y todos los usuarios habituales de éstos. 
+
+La gracia de GECOS consiste en que, cuando tengas convenientemente creado tu árbol y puestas tus políticas, baste con vincular un puesto en el lugar adecuado para que éste y el usuario que acceda a él queden (salvo alguna pertenencia a grupos que haya que asignar además en algún caso) perfectamente configurados, y de casi igual que sea un puesto o una docena. 
+
+h4. Definición de impresoras:
+
+La interfaz de GECOS para definir impresoras no comprueba si existe realmente, ni si la definición es la correcta. Incorporar esta funcionalidad en GECOS habría sido reinventar la rueda. Si has llegado hasta aquí, seguramente    dispondrás de un puesto con GECOS o con otra distribución similar; un puesto Linux es la mejor ayuda posible para configurar impresoras en GECOS. En el menú, bajo Administración-\>Impresoras tienes un asistente para definir impresoras en tu puesto, incluyendo detección automática de impresoras locales y en red, recomendación de drivers,    etc. También puedes acceder a esta funcionalidad desde un navegador, apuntando a [http://localhost:631](http://localhost:631/).  
+
+Para poder crear impresoras necesitarás las credenciales de un usuario administrador del puesto (en el caso de GECOS, el usuario con el que has hecho la instalación).  Crea tu impresora con el asistente, puébala  y, cuando estés conforme con el resultado, mira las propiedades de la impresora y copia marca, modelo y URI, y con estos datos créala en el Centro de Control en el lugar adecuado del árbol. Si no encuentras el modelo concreto que tienes, puedes probar
+con uno inferior o uno genérico.  
+
+Hay una forma avanzada de definición de impresoras para casos en que el fichero de configuración (PPD) no está disponible en GECOS; en tales casos, debes indicar la URL de donde descargar tal fichero PPD que te habrá suministrado el proveedor (puedes poner una incidencia para que pongamos el PPD en un servidor de la infraestructura de GECOS, con lo que estará disponible para todos los potenciales usuarios). 
+
+En GECOS, al igual que en Windows, puedes definir en los puestos las impresoras directamente o puedes definir colas de un servidor de impresión para que este servidor sea el que “hable” finalmente con las impresoras y, como intermediario, requiera autenticación de usuario, aplique contabilidad o cuotas, etc. Los servidores de impresión pueden ser Windows, Linux o “cajas negras”, siempre que hablen protocolos estándar de impresión. 
+
+Si no copias literalmente la URI de la impresora desde el asistente, recuerda que: 
+* debe llevar un indicador de protocolo (lpr, socket, ipp, smb) 
+* las barras son normales, no invertidas; las del 7 con mayúscula “/” 
+
+h4. Asignación de impresoras: 
+
+Al igual que indicábamos con los repositorios, las impresoras no solo han de ser visibles, sino que hay que asignarlas explícitamente; para ello se usa la política “Impresoras disponibles”. Al aplicar la política a una OU (o un puesto) aparecerá un menú desplegable que muestra las impresoras visibles desde ahí;puedes asignar una o varias impresoras de las que     se ofrecen, y en los puestos abarcados por la política aparecerán las impresoras en su siguiente conexión al Centro de Control – aparece un mensaje emergente que indica al usuario la creación de las impresoras – y quedarán utilizables. En principio. Recuerda que GECOS se ha diseñado para integrarse con sistemas preexistentes, no para reemplazarlos; así, si se requieren permisos para el uso de una impresora, habrá que concederle tales permisos al usuario, GECOS solo gestiona la configuración en el puesto. 
+
+h4. Unidades de almacenamiento:
+
+Son otro más de los objetos del árbol y, como tal, sujeto a las mismas reglas de visibilidad que hemos mencionado. En la definición de una unidad de almacenamiento (generalmente será una carpeta compartida en red) solo se recogen dos parámetros: 
+* nombre, con el que aparecerá en el explorador de ficheros 
+* URI, que debe contener
+** indicador de protocolo (smb:// para las carpetas compartidas de Windows o Samba, nfs://, ftp://, http://, dav://) 
+** barras normales, no invertidas; las del 7 con mayúscula “/” 
+
+El usuario deberá tener permisos en el sistema que suministra este almacenamiento en red para poder acceder a las carpetas que GECOS mapea en su explorador. GECOS no gestiona tales permisos. 
+
+Para que estas unidades de almacenamiento puedan ser usadas en puestos GECOS (no es una limitación especifica de GECOS, sino de gvfs, el demonio montador de filesystems de GNOME) es necesario que el usuario tenga permisos de navegación en todos los directorios del path (no es necesario que tenga permisos de lectura ni de escritura en todos los directorios, pero sí es necesario que pueda “verlos”). 
+
+h4. Algunas políticas:
+
+Vamos a darle un repaso a alguna de las políticas más sencillas y útiles que puedes usar en tus pruebas. 
+
+h5. Política de paquetes. 
+
+Es, quizá, la más básica de todas. Sirve para instalar y desinstalar software. Admite dos listas, la de paquetes a instalar y la de paquetes a desinstalar. A partir de la versión 2.1.11 del Centro de Control (al pie de las páginas del Centro de Control pone la versión) existen políticas aditivas y, en tal caso, las listas de paquetes se van sumando a lo largo del camino, desde la raíz hasta el puesto donde aplican; para versiones previas, la política es dominante, solo se  aplicará la lista que esté más próxima al puesto en cuestión.  
+
+Esta política instala paquetes de software y se ocupa de comprobar que estén instalados, reinstalándolos si fuese   necesario. Si quitas un paquete de la lista de paquetes a instalar, el paquete va a seguir instalado, solo que GECOS no se va a ocupar de comprobar si está o si no. Para quitar un paquete hay que ponerlo explícitamente en la lista de paquetes a desinstalar. 
+
+Si dos paquetes de la lista de paquetes a instalar entran en conflicto, prevalecerá el último, en el orden en que se dieron de alta en la lista.  
+
+Si necesitas una versión concreta de un paquete (lo primero es asegurarse que está disponible en los repositorios configurados y, en caso contrario, pedir que el administrador del repositorio lo incorpore. En el caso de la Junta de Andalucía, mediante petición en NAOS) puedes bloquear la versión introduciendo manualmente -sin dejar que actue el autocompletado – el nombre completo del paquete seguido de un signo igual y del número de versión; esto no solo instala esa versión, sino que bloquea posibles futuras actualizaciones, incluidas las de seguridad. Úsese con cuidado. 
+
+*Importante:* estamos usando software libre; entre otras cosas magníficas, no cuesta dinero instalarlo. Con esto quiero decir que algunas prácticas de control del número de instalaciones que son esenciales usando software privativo (de pago, en otras palabras) no son necesarias aquí. Así podemos reducir el número de perfiles de software y la complejidad asociada a su gestión; no solo nos podemos ahorrar dinero en licencias, sino tiempo al gestionar algo más simple. Salvo razones en contra, puedes poner en la OU más alta (no en la raíz) una política que instale todo
+el software de uso general y también el de uso más específico, siempre que no estorbe (puede ser que recargue y haga menos usable el menú, o que suponga una distracción para los usuarios, etc). 
+
+h5. Política de administradores locales. 
+
+Esta política permite indicar el usuario o usuarios que tienen privilegios de administración en un puesto. Como hemos dicho antes, conviene aplicar las políticas a OU o grupos; si vas a ser administrador de todos los puestos de una OU, ponla ahí, pero si vas a administrar puestos dispersos por el árbol, pon la política en un grupo y mete los puestos en él. Con esta política puedes llegar a los puestos, logarte con tus credenciales (de AD o LDAP, lo que uses en tu organización y hayas configurado al vincular) y actuar como administrador del puesto.  
+
+Te recuerdo, no seas administrador del puesto donde trabajas habitualmente porque no se te aplicarán las políticas. Si has puesto la política de administradores en una OU y tu puesto está bajo esa OU, deberás poner una política directamente en tu propio puesto, para que te elimine como administrador y para que ponga como administrador a otro usuario (puede ser un compañero o un usuario local). 
+
+Un administrador local es como un extintor de incendios, hay que tenerlo, pero mientras menos se use mejor. El propósito de GECOS y de este documento es que se haga todo lo posible desde el Centro de Control, mediante políticas y dejando registro de lo que se hace. Un puesto de trabajo, con toda su colección de aplicaciones y configuraciones es algo bastante complejo, que no se puede abarcar de golpe, sino que se va dominando poco a poco; para eso continuamos desarrollando GECOS y, mientras alcanzamos la perfección, poniendo administradores locales. 
+
+h5. Política de usuarios.
+
+Esta política permite crear, borrar y modificar usuarios locales del puesto. Si tenemos un directorio disponible, preferiremos emplear usuarios del directorio; lo mismo que, casi seguro, venimos haciendo con los puestos Windows. Un uso interesante es borrar el usuario de instalación – el que pusimos al instalar el puesto desde el pendrive – porque ese usuario, probablemente, será el mismo en todos los puestos y le habremos puesto la misma contraseña; un agujero de
+seguridad si no lo borramos.  Basta poner el nombre del usuario y seleccionar la acción “delete” en la pantalla de la política. 
+
+h5. Accesos directos en el escritorio.
+
+Este es un tema cuasi religioso, donde cada cual tiene su opinión o sus gustos. Hay quien prefiere un escritorio vacío o casi vacío y hay quien lo llena de accesos directos, carpetas y documentos. Para los casos en que se quiera disponer de lanzadores de aplicaciones en el escritorio, esta política permite poner los que sean precisos solo con indicar el nombre de la aplicación. Para ello, la aplicación deberá, obviamente, estar instalada y disponer de un   lanzador (fichero .desktop) en /usr/share/applications; la mayoría de las aplicaciones de escritorio lo incluyen. Si la aplicación es un script propio vuestro, o queréis que el lanzador incluya parámetros determinados, entonces usaréis la política de ficheros locales. 
+
+¡Cuidado! El explorador de ficheros de GECOS, al igual que el de Windows, intenta hacer las cosas más sencillas al usuario llano, y cuando muestra ficheros .desktop lo hace mostrando el icono asociado a la aplicación y el contenido del campo “Name” (incluso en diferentes idiomas, si el .desktop está internacionalizado); el texto mostrado, por regla general *NO* es el nombre del fichero .desktop, y lo que hace falta poner en la política es el nombre del fichero. Para andar sobre seguro nada mejor que abrir un terminal (\<Crtl\>\<Alt\>\<t\> desde el escritorio) y escribir *ls /usr/share/applications/* y aparecerá la lista de nombres “sin traducir”. 
+
+h5. Ficheros locales.
+
+Es la navaja del ejército suizo de las políticas; poniendo el fichero adecuado en el lugar adecuado con los permisos pertinentes se puede hacer casi cualquier cosa. Pero como la propia navaja del ejército, solo debe usarse cuando no hay disponible una herramienta específica o mejor para lo que pretendemos. Consecuentemente, salvo que sea un caso claro, conviene repasar todas las otras políticas disponibles antes de usar esta. 
+
+Hay políticas, como la de fondo de pantalla, que requieren disponer localmente de un fichero; en esos casos hay que usar la política de ficheros locales para copiar desde una ubicación en red (ftp o http en la versión 2.1.1 del Centro de Control) al filesystem local del puesto. 
+
+Si tienes un script que quieres que se ejecute al arrancar el puesto, usa la política de ficheros locales para que el script esté en el puesto con los permisos apropiados, pero usa la política de “lanzador de scripts” para ejecutarlo o dejar de ejecutarlo. 
+
+h5. Acceso directo en el escritorio. 
+
+Es una de las políticas más simples que hay: copia desde /usr/share/applications/ a /home/\<usuario\>/Escritorio los ficheros .desktop que se le indiquen y, si se ponen los nombres de aplicación en la lista de eliminar, simplemente borra los .desktop correspondientes. Véase la advertencia anterior sobre las discrepancias entre nombre de fichero y atributo "Name" de los .desktop. 
+
+Puedes usar esta política, junto con la de copia de ficheros, para ponerle al usuario accesos directos que llamen a Firefox con la URL de una aplicación web y el icono correspondiente y disponer de atajos a aplicaciones corporativas. 
+
+El propio usuario puede poner en el escritorio o en la barra inferior las aplicaciones que desee pulsando el botón derecho sobre la aplicación correspondiente en el menú. El escritorio de GECOS viene de serie bastante despejado, solo con los iconos de equipo, carpeta personal y papelera, para que cada cual personalice en la medida en que estime oportuno. 
+
+h5. Almacenamientos disponibles.
+
+Esta política añade al explorador de ficheros del usuario accesos directos a unidades de almacenamiento en red. Como hemos visto antes, los pasos son definir las unidades (asociando un nombre a una URL y dándole un lugar/visibilidad en el árbol) y, después, asignarlas mediante esta política a OUs, grupos o usuarios. 
+
+La política solo mapea las unidades, no las monta. Para montarlas, el usuario deberá aportar sus credenciales o, si el
+almacenamiento está integrado en el dominio Windows en que el usuario se autentica, será Kerberos quien provea los tiques para ello.
+ 
+h5. Actualizaciones automáticas de repositorios. 
+
+Esta política permite que los puestos dispongan de la última versión del software instalado: 
+* si está en los repositorios configurados (no usamos directamente los repositorios de Ubuntu, hacemos pruebas  previas a dar paso a las actualizaciones) 
+* si no hemos bloqueado la versión del paquete (o de alguno del que dependa) 
+
+En general, querremos que nuestros puestos estén a la última por razones de seguridad y de funcionalidad, por lo que será común que activemos esta política. Las opciones son bastante amplias: 
+* actualizar al inicio (arranque del equipo), será lo más común en equipos de sobremesa en los que no haya una    urgencia de uso nada más arrancar (en los equipos más antiguos, o con bajo ancho de banda, una actualización       masiva puede ralentizar perceptiblemente el equipo durante algunos minutos) 
+* actualizar al apagado (desde que se seleccione “Apagar” en el menú del escritorio hasta que acabe la actualización), puede ser de utilidad en casos donde no haya prisa en el apagado o donde se pueda confiar en dejar el equipo encendido (actualizando) en ausencia del usuario 
+* en fechas periódicas, es de particular utilidad en el caso de equipos portátiles, que no suelen disponer de red al
+arrancar (se suele configurar la red cuando el usuario abre sesión de escritorio), se suelen apagar poco y cuando se apagan suele ser para desconectarlos. En estos casos se suele buscar una o varias horas/días de la semana en que   hacer las actualizaciones 
+* fecha específica, permite hacer actualizaciones puntuales (no periódicas) de los equipos, útil cuando la política no
+es instalar en cuanto la actualización este disponible, sino a demanda del administrador para gestionar recursos de red o disponibilidad de la plena capacidad de equipos antiguos 
+
+h5. Administración de energía.
+
+Bajo esta denominación se recogen tres funciones distintas, que pueden aplicarse a los puestos de forma independiente. 
+
+* Control de la frecuencia de la CPU. Permite asignar a equipos portátiles (o con CPU que provea esta funcionalidad)
+perfiles de funcionamiento consumo/velocidad. 
+* Suspensión automática de USB. Es una funcionalidad que permite poner en modo de ahorro de energía dispositivos USB
+cuando no están en funcionamiento. En algunas versiones del kernel, esta funcionalidad no detecta adecuadamente el tipo de dispositivo y pone “a dormir” los dispositivos que no debe; esto se detectó porque algunos equipos perdían las
+primeras pulsaciones de teclado o eventos de ratón después de una pausa en su uso (mientras “se despertaban”). Si se  detectan este tipo de problemas, deberá aplicarse esta política poniendo este valor a “disable”. 
+* Hora y minuto de apagado. Especialmente útil para equipos que no tienen un usuario responsable, como el caso de
+quioscos o aulas. Permite apagar el equipo llegada dicha hora. No es un apagado delicado que se asegure de guardar
+documentos abiertos, es un simple shutdown con avisos previos, por lo que no se debe aplicar en equipos críticos o donde puedan realizarse trabajos fuera del horario habitual. 
