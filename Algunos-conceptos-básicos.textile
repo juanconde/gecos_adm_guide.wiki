@@ -221,3 +221,7 @@ el puesto o en el usuario que “ve” un objeto, pero es condición
 imprescindible para que, mediante la aplicación de una política, el
 puesto o usuario pueda hacer uso del objeto (impresora, almacenamiento o
 repositorio).
+
+***
+
+[[Guía del Administrador de GECOS]]
