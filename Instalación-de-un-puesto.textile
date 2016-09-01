@@ -75,3 +75,7 @@ Queda pendiente hablar de la opción “vincular a una estación preexistente”
 de Control. Hay que seleccionar manualmente cual es el puesto que corresponde vincular, ya que en un puesto reinstalado no queda traza de su anterior identidad en GECOS.
 
 Acabada la vinculación, el puesto debe aparecer en el lugar indicado del árbol. Si había ya políticas asignadas a las OU a las que pertenece el puesto, éstas deben haberse ejecutado y, en la ventana de tareas deben aparecer los registros de ejecución correspondientes.
+
+***
+
+[[Guía del Administrador de GECOS]]
